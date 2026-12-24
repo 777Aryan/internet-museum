@@ -1,0 +1,170 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Internet Museum</title>
+<meta name="claude:search" content="A retro Y2K interactive museum of old websites, vintage technology, oddities and digital art. Visitors browse rooms, open exhibits, draw pixel art, use a toy desktop and watch a pixel aquarium.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Space+Grotesk:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6ecd4;--card:#fffaf0;--ink:#171b4d;--blue:#2447f5;--pink:#ff6fae;--lav:#b7a8e3;--sun:#ffd95a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#171b4d;--card:#242a68;--ink:#f6ecd4;--blue:#7d95ff}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Space Grotesk',sans-serif}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,#0000000a 3px 4px);z-index:9}
+h1,h2,.logo{font-family:'Rubik Mono One',sans-serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(1.8rem,5vw,3.6rem)}h2{font-size:clamp(1.3rem,3.5vw,2.2rem);margin:0 0 6px}
+button,input{font:1.25rem VT323,monospace;color:#171b4d;background:#e6e0f5;border:3px outset #fff;padding:5px 12px}
+button{cursor:pointer}button:active,button[aria-pressed=true]{border-style:inset;background:var(--sun)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 4vw;background:var(--blue);position:sticky;top:env(safe-area-inset-top,0);z-index:5}
+.logo{color:#fff;margin-right:auto}
+section{padding:64px 4vw;border-top:4px double var(--ink)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:32px;align-items:center;border:0}
+.big{font-size:1.8rem;background:var(--pink)}
+.crt{background:var(--lav);border:5px solid #171b4d;border-radius:30px 30px 8px 8px;padding:22px;box-shadow:12px 12px 0 var(--pink)}
+.scr{background:#171b4d;color:#8dffb0;font:1.5rem VT323,monospace;border-radius:18px;padding:18px;text-align:center}
+.scr img{width:22%;image-rendering:pixelated;margin:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;margin-top:22px}
+.ex{font:1rem 'Space Grotesk';text-align:left;background:var(--card);color:var(--ink);border:3px solid var(--ink);padding:10px;transition:.2s}
+.ex img{width:100%;image-rendering:pixelated;display:block;aspect-ratio:4/3;object-fit:cover}
+.ex:hover{transform:rotate(-1.5deg) translateY(-5px);box-shadow:8px 8px 0 var(--pink)}
+#r2{background:var(--lav);color:#171b4d}#r2 .ex{color:var(--ink)}
+#r3{background:var(--sun);color:#171b4d}#r3 .ex:nth-child(odd){transform:rotate(2deg)}
+#r4{background:#171b4d;color:#f6ecd4}#r4 .grid{grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}
+dialog{width:min(620px,94vw);max-height:90vh;background:var(--card);color:var(--ink);border:4px solid var(--blue);box-shadow:10px 10px 0 var(--pink);padding:18px}
+dialog::backdrop{background:#171b4dcc}dialog img{width:100%;max-height:300px;object-fit:contain;image-rendering:pixelated}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+canvas{max-width:100%;border:4px solid #171b4d;touch-action:none;display:block}
+.lab h3{font:2rem VT323;margin:36px 0 8px}
+#desk{position:relative;height:340px;background:#008080;overflow:hidden;border:4px inset #fff}
+.win{position:absolute;width:min(230px,85%);background:#c0c0c0;color:#000;border:3px outset #fff}
+.bar{background:#000080;color:#fff;padding:2px 6px;display:flex;justify-content:space-between;cursor:move;touch-action:none;font:1.2rem VT323}
+.bar button{font-size:1rem;padding:0 6px}.body{padding:8px}textarea{width:100%;height:100px}
+svg{width:min(420px,100%);background:#fff}
+#boot{position:fixed;inset:0;background:#05061a;color:#8dffb0;font:1.7rem VT323;padding:10vh 8vw;z-index:20;white-space:pre-line;animation:on .5s}
+@keyframes on{from{transform:scaleY(.005);filter:brightness(5)}}
+body.out{overflow:hidden}body.out nav,body.out main{display:none}body:not(.out) #gate{display:none}
+#gate{position:fixed;inset:0;overflow:auto;background:#171b4d;color:#f6ecd4;border:0;align-content:safe center;padding-top:80px;padding-bottom:24px}
+#gate header{position:absolute;top:0;left:0;right:0;background:#4a62e8;border-bottom:5px solid var(--lav);padding:14px 4vw}
+.scr{min-height:200px;transition:.3s}.scr.lit{background:#0d3b3a;box-shadow:0 0 40px #8dffb0 inset}#log{font:1.3rem VT323;white-space:pre-wrap;text-align:left;margin:0}
+.down{transform:translateY(6px);border-style:inset}.glitch{animation:gl .4s steps(3)}@keyframes gl{33%{filter:hue-rotate(90deg) invert(1);transform:translateX(-9px)}66%{transform:translateX(9px) skewX(6deg)}}
+@media(max-width:700px){#gate h1{font-size:1.4rem}#gate .grid,#gate{gap:14px}.scr{min-height:130px;padding:8px}#log{font-size:1rem}.crt{padding:10px}}
+section{scroll-margin-top:90px}.intro{max-width:60ch;margin:0}
+#r1{background:#008080;color:#fff}#r1 .ex{border:3px outset #fff;background:#c0c0c0;color:#000}#r1 .ex:before{content:'🌐 explorer.exe';display:block;background:#000080;color:#fff;padding:2px 6px;margin-bottom:6px}
+#lab{background:#f2b8c9;color:#171b4d}#secret{background:#05061a;color:#8dffb0}#secret .ex{color:var(--ink)}
+.ex img{clip-path:inset(0);transition:.3s}.ex:hover img{transform:scale(1.1);clip-path:inset(4.5%)}
+#star{background:none;border:0;color:#171b4d}.ach{display:inline-block;border:3px dashed;padding:8px 14px;margin:5px;opacity:.45}.ach.got{opacity:1;background:var(--sun);color:#171b4d;border-style:solid}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body class="out">
+<section class="hero" id="gate"><header class="logo">INTERNET MUSEUM</header><div><h1>WELCOME TO THE INTERNET MUSEUM.</h1><p>A collection of things you didn’t know you wanted to discover.</p><button class="big" id="enter">ENTER THE MUSEUM</button><p>Best explored with curiosity. <span id="count"></span></p></div>
+<div class="crt"><div class="scr">C:\MUSEUM&gt; insert curiosity_<div id="art"></div><pre id="log" role="status"></pre></div></div></section>
+<nav aria-label="Museum menu"><span class="logo">INTERNET MUSEUM</span><button data-go="explore">Explore</button><button data-go="collections">Collections</button><button id="rand">Random Discovery</button><button data-go="lab">Experiment Lab</button><button data-go="passport">Passport</button><button data-go="about">About</button><button id="mute">Sound off</button><button data-exit>Entrance</button><span id="who" style="color:#fff;font:1.2rem VT323"></span></nav>
+<main><div id="explore"></div>
+<section id="collections"><h2>Search the collection</h2><div class="tools"><input id="q" type="search" placeholder="floppy, 1991, signal…" aria-label="Search exhibits"><span id="filters"></span></div><p id="none" hidden>No exhibits match. Try another word or choose All.</p></section>
+<div id="rooms"></div>
+<section class="lab" id="lab"><h2>Room 05: The Experiment Lab</h2><p class="intro">Nothing here is behind glass. Touch everything.</p><div class="grid" id="labgrid"></div>
+<h3>Optical illusion: which line is longer?</h3><svg viewBox="0 0 300 110" role="img" aria-label="Müller-Lyer illusion" style="color:#171b4d"><g stroke="currentColor" stroke-width="4" fill="none"><path d="M60 30H240M60 80H240"/><path d="M80 10L60 30 80 50M220 10L240 30 220 50M40 60L60 80 40 100M260 60L240 80 260 100"/><path id="guide" d="M60 0V110M240 0V110" stroke="#ff6fae" visibility="hidden"/></g></svg><div class="tools"><button id="reveal">Reveal the guides</button></div>
+<h3>Pixel art creator</h3><div class="tools" id="pal"></div><canvas id="px" width="320" height="320" aria-label="Pixel drawing grid"></canvas><div class="tools"><button id="clear">Clear</button><button id="save">Download PNG</button><span id="msg" role="status"></span></div>
+<h3>Retro desktop</h3><div class="tools"><button data-win="Notepad">📝 Notepad</button><button data-win="Clock">🕒 Clock</button><button data-win="Readme">💾 Readme</button><button data-win="Terminal">⌨ Terminal</button></div><div id="desk"></div>
+<h3>Digital aquarium</h3><p>Tap the water to drop food.</p><canvas id="sea" width="640" height="320" aria-label="Aquarium"></canvas>
+<h3>Discovery machine</h3><button class="big" id="machine">DISCOVER SOMETHING RANDOM</button></section>
+<section id="secret" hidden><h2>The Secret Archive</h2><p>You were not supposed to find this. Welcome.</p><div class="grid" id="secretgrid"></div></section>
+<section id="passport"><h2>Museum passport</h2><p id="stats"></p><div id="ach"></div></section>
+<section id="about"><h2>About</h2><p>A pocket museum of internet history and human oddity. All pictures are original pixel art or generated patterns made for this museum, not archival photographs.</p></section>
+</main><dialog id="dlg"></dialog>
+<script>
+const $=s=>document.querySelector(s),R=a=>a[Math.random()*a.length|0];
+const store={get(k,d){try{return JSON.parse(localStorage[k])??d}catch{return d}},set(k,v){try{localStorage[k]=JSON.stringify(v)}catch{}}};
+const S={globe:'..####..|.#.##.#.|#.#..#.#|########|#.#..#.#|.#.##.#.|..####..',lens:'.####...|#....#..|#....#..|#....#..|.####...|....##..|.....##.',person:'...##...|...##...|.######.|#..##..#|...##...|..#..#..|.##..##.',pet:'.#....#.|########|#.####.#|########|##....##|.######.|..#..#..',disk:'########|#.####.#|#.####.#|#......#|#.####.#|#.#..#.#|########',tape:'########|#......#|#.#..#.#|#..##..#|#.#..#.#|#......#|########',game:'.######.|.#....#.|.#....#.|.######.|.#.##.#.|.###.##.|.######.',tv:'..#..#..|...##...|########|#....#.#|#....###|#....#.#|########',phone:'..####..|..#..#..|..#..#..|..####..|..#.##..|..##.#..|..####..',cam:'..##....|########|#..##..#|#.#..#.#|#.#..#.#|#..##..#|########',wave:'...##...|..#..#..|..#..#..|.#....#.|.#....#.|#......#|#......#',cup:'..#.#...|...#.#..|.#####..|.#####.#|.#####.#|.#####..|#######.',cage:'########|#.#..#.#|#.#..#.#|#.####.#|#.####.#|#.#..#.#|########',gear:'...##...|.#.##.#.|..####..|###..###|###..###|..####..|.#.##.#.'};
+const C=['#2447f5','#ff6fae','#171b4d','#7a5cc7','#0a8f7a','#d9481f'];
+function pic(e){const c=document.createElement('canvas');c.width=64;c.height=48;const g=c.getContext('2d'),f=(col,x,y,w,h)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+if(e.s=='sunset'){['#2b1b6b','#7a3c9c','#ff6fae','#ffa45c'].forEach((k,i)=>f(k,0,i*8,64,8));f('#ffd95a',22,16,20,16);f('#171b4d',0,32,64,16);for(let y=34;y<48;y+=4)f('#ff6fae',0,y,64,1);for(let y=18;y<32;y+=4)f('#ff6fae',22,y,20,1)}
+else if(e.s=='peaks'){f('#b7a8e3',0,0,64,48);for(let x=0;x<64;x++){let h=14+Math.abs(x%32-16);f('#2447f5',x,h,1,48);f('#fff',x,h,1,3);f('#171b4d',x,28+Math.abs((x+9)%24-12),1,48)}}
+else if(e.s=='glitch'){f('#171b4d',0,0,64,48);for(let i=0;i<90;i++)f(C[i%2]||C[0],(i*37)%64-4,(i*13)%48,4+i%17,1+i%3);f('#8dffb0',8,20,48,3)}
+else if(e.s=='rings'){for(let x=0;x<64;x++)for(let y=0;y<48;y++)f((Math.hypot(x-22,y-24)/3&1)^(Math.hypot(x-42,y-24)/3&1)?'#171b4d':'#ffd95a',x,y,1,1)}
+else if(e.s=='cafe'){f('#888',0,0,64,48);for(let r=0;r<8;r++)for(let i=-1;i<9;i++)f(i&1?'#000':'#fff',i*8+[0,2,4,2][r%4],r*6,8,5)}
+else{f('#fffaf0',0,0,64,48);for(let i=0;i<64;i+=8)f('#e8dcc0',i,(i/8%2)*8,8,8);S[e.s].split('|').forEach((row,y)=>[...row].forEach((p,x)=>{if(p=='#'){f('#ffd95a',18+x*4,12+y*4,4,4);f(C[e.i%6],16+x*4,10+y*4,4,4)}}))}
+return c.toDataURL()}
+const rooms=['The Lost Internet','Technology Time Capsule','The Weird Corner','Digital Art Gallery','The Experiment Lab','The Secret Archive'];
+const intro=['Dial up and wander the web as it was being invented.','Objects you once held, rewound, blew into and saved to.','Things that should not be, but somehow are.','Pictures made from code, hung large.'];
+const P=store.get('passport',{rooms:[],seen:[],exp:[],secret:0});
+/* room | title | era | icon | story | fact. Add a line to add an exhibit. */
+const E=`0|The first website|1991|globe|Tim Berners-Lee’s pages at CERN explained the World Wide Web itself.|The address was info.cern.ch.
+0|Archie search|1990|lens|An early internet search tool, created by Alan Emtage at McGill University.|It searched file names on FTP servers, not web pages.
+0|Dancing Baby|1996|person|A looping 3D baby that spread by email and early web pages.|It later appeared on the TV series Ally McBeal.
+0|Hampster Dance|1998|pet|Rows of animated hamsters dancing to a sped-up loop.|It was made by Canadian art student Deidre LaCarte.
+1|Floppy disk|Early 1970s|disk|IBM introduced removable floppy disks, first 8 inches wide.|The 3.5-inch disk lives on as the save icon.
+1|Sony Walkman|1979|tape|The TPS-L2 made private stereo listening portable.|It first went on sale in Japan.
+1|VHS|1976|tape|JVC’s home videotape format made recording television routine.|It won a long format war against Sony’s Betamax.
+1|Nintendo Game Boy|1989|game|A handheld console with a monochrome screen and swappable cartridges.|Tetris came bundled with it in North America.
+1|CRT television|From 1897 tube|tv|Screens that paint pictures by steering an electron beam onto phosphor.|Karl Ferdinand Braun built an early cathode ray tube in 1897.
+1|Nokia 3310|2000|phone|A sturdy pocket phone remembered for long battery life.|It shipped with Snake II.
+1|Digital camera prototype|1975|cam|Steven Sasson built a self-contained digital camera at Kodak.|It recorded 0.01 megapixel images onto cassette tape.
+1|Commodore 64|1982|tv|A home computer that brought games and programming into living rooms.|Its name refers to its 64 KB of memory.
+2|Café wall illusion|Described 1970s|cafe|Offset tiles make straight, parallel lines seem to slope.|Richard Gregory’s lab noticed it on a Bristol café wall.
+2|Antikythera mechanism|c. 2nd–1st century BC|gear|A geared Greek device that modelled astronomical cycles.|It was recovered from a shipwreck in 1901.
+2|The baby cage|Patented 1920s|cage|A wire cage hung outside a window to give city babies fresh air.|Emma Read received a US patent in 1923.
+2|The Wow! signal|1977|wave|A strong, narrow radio signal whose origin is still debated.|Jerry Ehman wrote “Wow!” beside it on the printout.
+2|Trojan Room coffee pot|1991|cup|Cambridge researchers pointed a camera at a coffee pot to check if it was empty.|It reached the web in 1993 and was switched off in 2001.
+3|Sunset protocol|2026|sunset|A striped sun setting over an endless digital floor.|Drawn by code on a 64 × 48 canvas.
+3|Cobalt peaks|2026|peaks|Two repeating mountain ranges in museum blue.|Built from two simple zigzag formulas.
+3|Signal damage|2026|glitch|Displaced colour bars imitate a broken transmission.|Glitch art turns errors into the subject.
+3|Two ripples|2026|rings|Overlapping circles produce a moiré-like pattern.|Each pixel is chosen by its distance from two centres.
+0|The first banner ads|1994|globe|HotWired began selling clickable banner adverts, including one for AT&T.|The AT&T banner asked whether you had ever clicked there.
+1|MPMan F10|1998|tape|One of the first commercial portable MP3 players, from South Korea’s SaeHan.|It arrived three years before the first iPod.
+4|Optical illusion|Lab|lens|Test whether your eyes can judge two equal lines.|Franz Müller-Lyer described this illusion in 1889.
+4|Pixel art creator|Lab|cafe|Draw on a 16 × 16 grid and keep your work.|Your drawing stays on this device.
+4|Retro desktop|Lab|tv|Open and drag little windows.|The terminal listens for more than it admits.
+4|Digital aquarium|Lab|pet|Feed a tank of pixel fish.|Tap the water to drop food.
+4|Discovery machine|Lab|gear|Pull up something unexpected.|It avoids repeats until it runs out.
+5|The Konami code|1986|game|A cheat sequence made famous by Konami games, first seen in Gradius.|Developer Kazuhisa Hashimoto created it to help with testing.
+5|I’m a teapot|1998|cup|Status code 418 began as an April Fools’ joke about coffee pot control.|It comes from RFC 2324.
+5|Voyager Golden Record|1977|wave|A record of sounds and images from Earth, launched aboard both Voyager probes.|A committee chaired by Carl Sagan chose its contents.`.split('\n').map((l,i)=>{const[r,t,y,s,d,f]=l.split('|');return{i,r:+r,t,y,s,d,f}});
+E.forEach(e=>e.img=pic(e));
+$('#art').innerHTML=[0,4,7,10].map(i=>`<img alt="" src="${E[i].img}">`).join('');
+const card=e=>`<button class="ex" data-ex="${e.i}"><img alt="" src="${e.img}"><b>${e.t}</b><br>${e.y}</button>`,inRoom=r=>E.filter(e=>e.r==r);
+$('#rooms').innerHTML=rooms.slice(0,4).map((n,r)=>`<section id="r${r+1}"><h2>Room 0${r+1}: ${n}</h2><p class="intro">${intro[r]}</p><div class="grid">${inRoom(r).map(card).join('')}</div>${r==2?'<button id="star" data-unlock aria-label="A small star">✦</button>':''}</section>`).join('');
+$('#labgrid').innerHTML=inRoom(4).map(card).join('');$('#secretgrid').innerHTML=inRoom(5).map(card).join('');
+const vis=()=>E.filter(e=>e.r<5||P.secret);
+function pass(){store.set('passport',P);$('#secret').hidden=!P.secret;const s=P.seen.length,r=P.rooms.length,x=P.exp.length;
+$('#stats').textContent=`Rooms ${r}/5, exhibits ${s}/${vis().length}, secrets ${P.secret}/1, experiments ${x}/5`;$('#who').textContent=`Visitor #${store.get('visits',1)} · ${s} seen`;
+$('#ach').innerHTML=[['First Discovery',s>0],['Time Traveller',inRoom(1).every(e=>P.seen.includes(e.i))],['Digital Explorer',r>=5],['Secret Hunter',P.secret],['Museum Completionist',r>=5&&x>=5&&P.secret&&s>=vis().length]].map(([n,g])=>`<span class="ach${g?' got':''}">${g?'★':'☆'} ${n}</span>`).join('')}
+function mark(k,v){if(!P[k].includes(v)){P[k].push(v);pass()}}
+function unlock(){if(!P.secret){P.secret=1;pass()}$('#secret').scrollIntoView()}
+let cat=-1,ac,sound=false,saved=store.get('saved',[]);
+$('#filters').innerHTML=['All','Internet nostalgia','Technology','Weird','Art','Experiments','My collection'].map((n,i)=>`<button data-cat="${i-1}" aria-pressed="${!i}">${n}</button>`).join(' ');
+function filter(){const q=$('#q').value.toLowerCase();let n=0;document.querySelectorAll('.ex').forEach(b=>{const e=E[b.dataset.ex],ok=(e.r<5||P.secret)&&(cat<0||(cat==5?saved.includes(e.i):e.r==cat))&&[e.t,e.y,e.d,e.f].join(' ').toLowerCase().includes(q);b.hidden=!ok;n+=ok});for(let r=1;r<5;r++)$('#r'+r).hidden=!$('#r'+r+' .ex:not([hidden])');$('#secret').hidden=!P.secret||!$('#secret .ex:not([hidden])');$('#none').hidden=n>0}
+$('#q').oninput=filter;
+function beep(f=520){if(!sound)return;ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.value=.03;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.08)}
+function show(i,random){const e=E[i],d=$('#dlg'),V=vis(),k=V.indexOf(e),n=V.length;mark('seen',i);d.innerHTML=`<img alt="Pixel illustration of ${e.t}" src="${e.img}"><h2>${e.t}</h2><p><b>${e.y}</b>, ${rooms[e.r]}</p><p>${e.d}</p><p><b>Curator’s note:</b> ${e.f}</p><p>Related:</p><div class="tools">${V.filter(x=>x.r==e.r&&x!=e).slice(0,3).map(x=>`<button data-ex="${x.i}">${x.t}</button>`).join('')}</div><div class="tools"><button data-ex="${V[(k+n-1)%n].i}">Previous</button><button data-ex="${V[(k+1)%n].i}">Next</button><button data-keep="${i}">${saved.includes(i)?'Unsave':'Save'}</button>${random?'<button data-again>Discover another</button>':''}${e.r==4?`<button data-try="${inRoom(4).indexOf(e)}">Try it</button>`:''}<button data-close>Close</button></div>`;d.open||d.showModal();d.scrollTop=0;d.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&d.animate([{transform:'scale(.8) rotate(-3deg)',opacity:0},{transform:'none',opacity:1}],250)}
+let queue=[];const discover=()=>{if(!queue.length)queue=vis().map(e=>e.i).sort(()=>Math.random()-.5);show(queue.pop(),true)};$('#rand').onclick=$('#machine').onclick=discover;
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;beep();
+if(d.ex)show(+d.ex);if(d.keep){const i=+d.keep;saved=saved.includes(i)?saved.filter(x=>x!=i):[...saved,i];store.set('saved',saved);filter();show(i)}
+if(b.id=='machine')mark('exp','machine');if('unlock'in d)unlock();if('exit'in d)location.hash='';if(d.try){$('#dlg').close();document.querySelectorAll('#lab h3')[d.try].scrollIntoView()}if('again'in d)discover();if('close'in d)$('#dlg').close();if(d.cat){cat=+d.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x==b));filter()}
+if(d.go)$('#'+d.go).scrollIntoView();if(d.win){openWin(d.win);mark('exp','desk')}});
+$('#mute').onclick=e=>{sound=!sound;e.target.textContent='Sound '+(sound?'on':'off');beep(800)};
+let busy=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function view(){const inside=location.hash=='#museum';document.body.classList.toggle('out',!inside);if(!inside){$('#dlg').close();$('#log').textContent='';$('.scr').classList.remove('lit');$('#enter').classList.remove('down');busy=0}scrollTo({top:0,behavior:'instant'})}
+addEventListener('hashchange',view);try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+$('#enter').onclick=()=>{if(busy)return;busy=1;$('#enter').classList.add('down');$('.scr').classList.add('lit');const L=['INITIALIZING INTERNET MUSEUM...','LOADING DIGITAL ARCHIVES...','RESTORING LOST MEMORIES...','ACCESS GRANTED.'],t=still?100:420;L.forEach((s,i)=>setTimeout(()=>{$('#log').textContent+=s+'\n';beep(300+i*150)},i*t));setTimeout(()=>{still||document.body.classList.add('glitch');setTimeout(()=>{document.body.classList.remove('glitch');location.hash='museum'},still?0:400)},4*t)};
+const visits=store.get('visits',0)+1;store.set('visits',visits);$('#count').textContent='Visit number on this device: '+String(visits).padStart(4,'0');
+const io=new IntersectionObserver(a=>a.forEach(x=>x.isIntersecting&&mark('rooms',x.target.id)),{rootMargin:'-45% 0px -45% 0px'});['r1','r2','r3','r4','lab'].forEach(id=>io.observe($('#'+id)));pass();
+$('#reveal').onclick=()=>{mark('exp','illusion');const g=$('#guide');g.setAttribute('visibility',g.getAttribute('visibility')=='hidden'?'visible':'hidden')};
+const px=$('#px'),pg=px.getContext('2d');let color=C[0],down=false,cells=store.get('pixels',Array(256).fill(''));
+const draw=grid=>{cells.forEach((c,i)=>{const x=i%16*20,y=(i/16|0)*20;pg.fillStyle=c||'#fff';pg.fillRect(x,y,20,20);if(grid){pg.strokeStyle='#ddd';pg.strokeRect(x,y,20,20)}})};draw(1);
+$('#pal').innerHTML=[...C,'#ffd95a',''].map(c=>`<button data-col="${c}" aria-label="${c||'Eraser'}" style="background:${c||'#fff'};min-width:40px">${c?'&nbsp;':'Eraser'}</button>`).join('');
+$('#pal').onclick=e=>{const b=e.target.closest('[data-col]');if(b){color=b.dataset.col;[...$('#pal').children].forEach(x=>x.setAttribute('aria-pressed',x==b));b.style.borderStyle='inset';[...$('#pal').children].forEach(x=>x!=b&&(x.style.borderStyle=''))}};
+function paint(e){if(!down)return;const r=px.getBoundingClientRect(),x=(e.clientX-r.left-4)/(r.width-8)*16|0,y=(e.clientY-r.top-4)/(r.height-8)*16|0;if(x>=0&&x<16&&y>=0&&y<16){cells[y*16+x]=color;mark('exp','pixel');draw(1);store.set('pixels',cells)}}
+px.onpointerdown=e=>{down=true;paint(e)};px.onpointermove=paint;addEventListener('pointerup',()=>down=false);addEventListener('pointercancel',()=>down=false);
+$('#clear').onclick=()=>{cells=Array(256).fill('');draw(1);store.set('pixels',cells)};
+let dl=null;window.claude?.use?.('downloads').then(x=>dl=x);
+$('#save').onclick=async()=>{draw(0);const url=px.toDataURL(),blob=new Promise(r=>px.toBlob(r));draw(1);try{if(dl)await dl.save({filename:'museum-pixel-art.png',data:await blob});else if(!window.claude){const a=document.createElement('a');a.href=url;a.download='museum-pixel-art.png';a.click()}else $('#msg').textContent='Downloads aren’t available in this view.'}catch{$('#msg').textContent='The download didn’t finish. Press Download PNG to retry.'}};
+let z=1;function openWin(n){let w=$('#w'+n);if(w){w.style.zIndex=++z;return}w=document.createElement('div');w.className='win';w.id='w'+n;w.style.cssText=`left:${z*14%90}px;top:${z*24%140}px;z-index:${++z}`;w.innerHTML=`<div class="bar">${n}<button aria-label="Close ${n}">×</button></div><div class="body"></div>`;const body=w.lastChild,bar=w.firstChild;
+if(n=='Notepad'){body.innerHTML='<textarea aria-label="Note"></textarea>';const t=body.firstChild;t.value=store.get('note','Dear future visitor,');t.oninput=()=>store.set('note',t.value)}else if(n=='Clock'){const tick=()=>{body.textContent=new Date().toLocaleTimeString();w.isConnected&&setTimeout(tick,1000)};setTimeout(tick)}else if(n=='Terminal'){body.innerHTML='C:\\&gt;<input aria-label="Command" style="width:100%"><div role="status"></div>';const t=body.querySelector('input');t.onkeydown=e=>{if(e.key!='Enter')return;if(t.value.trim().toLowerCase()=='xyzzy')unlock(),body.lastChild.textContent='Archive unlocked.';else body.lastChild.textContent='Bad command or file name.'}}else body.textContent='Drag windows by their blue bars. The terminal knows an old adventure word.';
+bar.querySelector('button').onclick=()=>w.remove();bar.onpointerdown=e=>{if(e.target.tagName=='BUTTON')return;w.style.zIndex=++z;const x=e.clientX-w.offsetLeft,y=e.clientY-w.offsetTop,D=$('#desk');bar.setPointerCapture(e.pointerId);bar.onpointermove=m=>{w.style.left=Math.max(0,Math.min(D.clientWidth-w.offsetWidth,m.clientX-x))+'px';w.style.top=Math.max(0,Math.min(D.clientHeight-40,m.clientY-y))+'px'};bar.onpointerup=bar.onpointercancel=()=>bar.onpointermove=null};$('#desk').append(w)}
+openWin('Readme');
+const sea=$('#sea'),s=sea.getContext('2d'),fish=Array.from({length:9},(_,i)=>({x:Math.random()*640,y:40+Math.random()*230,v:(i%2?1:-1)*(.5+Math.random()),c:['#ff6fae','#ffd95a','#8dffb0','#fff'][i%4]}));let food=[];
+sea.onpointerdown=e=>{const r=sea.getBoundingClientRect();mark('exp','sea');food.push({x:(e.clientX-r.left)*640/r.width,y:(e.clientY-r.top)*320/r.height});beep(900)};
+function swim(){s.fillStyle='#173a8f';s.fillRect(0,0,640,320);s.fillStyle='#d9b96a';s.fillRect(0,296,640,24);s.fillStyle='#0a8f7a';for(let i=20;i<640;i+=70)for(let j=0;j<8;j++)s.fillRect(i+Math.sin(Date.now()/600+j+i)*5,290-j*10,8,12);
+s.fillStyle='#ffd95a';food.forEach(p=>{p.y+=.6;s.fillRect(p.x,p.y,5,5)});food=food.filter(p=>p.y<296);
+fish.forEach(f=>{const t=food[0];if(t){f.v=Math.sign(t.x-f.x||1)*1.6;f.y+=Math.sign(t.y-f.y);if(Math.hypot(t.x-f.x,t.y-f.y)<14)food.shift()}f.x+=f.v;if(f.x<15||f.x>625)f.v=-f.v,f.x=Math.max(15,Math.min(625,f.x));const d=Math.sign(f.v);s.fillStyle=f.c;s.fillRect(f.x-12,f.y-7,24,14);s.fillRect(f.x-d*22-4,f.y-9,9,18);s.fillStyle='#000';s.fillRect(f.x+d*6,f.y-4,4,4)});
+matchMedia('(prefers-reduced-motion:reduce)').matches?setTimeout(swim,500):requestAnimationFrame(swim)}swim();
+</script></body></html>
